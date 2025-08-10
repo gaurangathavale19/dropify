@@ -6,6 +6,7 @@ public class RegisterRequest {
     String password;
     String mobileNo;
     String email;
+    String surname;
 
     public String getUserId() {
         return userId;
@@ -45,5 +46,13 @@ public class RegisterRequest {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getSurname() {
+        return surname;
+    }
+
+    public void setSurname(String surname) {
+        this.surname = surname;
     }
 }

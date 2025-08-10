@@ -23,6 +23,9 @@ public class User {
     @Column
     String email;
 
+    @Column
+    String surname;
+
     public Long getUserId() {
         return userId;
     }
@@ -61,5 +64,13 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getSurname() {
+        return surname;
+    }
+
+    public void setSurname(String surname) {
+        this.surname = surname;
     }
 }

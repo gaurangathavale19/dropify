@@ -3,6 +3,7 @@ package com.pristine.dropify.service.impl;
 import com.pristine.dropify.dto.request.RegisterRequest;
 import com.pristine.dropify.dto.response.CommonResponse;
 import com.pristine.dropify.dto.request.LoginRequest;
+import com.pristine.dropify.entity.Car;
 import com.pristine.dropify.entity.User;
 import com.pristine.dropify.exception.CommonException;
 import com.pristine.dropify.repository.UserRepository;
@@ -11,6 +12,8 @@ import com.pristine.dropify.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -42,6 +45,7 @@ public class UserServiceImpl implements UserService {
         user.setEmail(registerRequest.getEmail());
         user.setMobileNo(registerRequest.getMobileNo());
         user.setPassword(jwtUtil.hashPassword(registerRequest.getPassword())); // Store encrypted in real apps
+        user.setSurname(registerRequest.getSurname());
         user = userRepository.save(user);
         return new CommonResponse<>(true, "Registration successful", user, HttpStatus.CREATED);
     }
@@ -58,5 +62,12 @@ public class UserServiceImpl implements UserService {
         user = userRepository.save(user);
 
         return new CommonResponse<>(true, "User updated successfully", user, HttpStatus.CREATED);
+    }
+
+    @Override
+    public CommonResponse<User> getUser(Long userId) {
+        User user = userRepository.findUser(userId);
+
+        return new CommonResponse<>(true, "Retrieved user successfully", user, HttpStatus.OK);
     }
 }

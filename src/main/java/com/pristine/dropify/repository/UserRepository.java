@@ -11,4 +11,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @Query("SELECT a FROM User a WHERE a.flatNo = :flatNo")
     User findByFlatNo(@Param("flatNo") String flatNo);
+
+    @Query("SELECT a FROM User a WHERE a.userId = :userId")
+    User findUser(@Param("userId") Long userId);
 }

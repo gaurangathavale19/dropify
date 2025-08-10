@@ -10,5 +10,6 @@ public interface UserService {
     CommonResponse<String> login(LoginRequest loginRequest);
     CommonResponse<User> register(RegisterRequest registerRequest);
     CommonResponse<User> updateUser(RegisterRequest registerRequest);
+    CommonResponse<User> getUser(Long userId);
 
 }
